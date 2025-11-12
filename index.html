@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRONOS - Luxury Timepieces</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">CHRONOS</a>
+            <ul class="nav-menu">
+                <li><a onclick="scrollToSection('home')">Home</a></li>
+                <li><a onclick="scrollToSection('watches')">Watches</a></li>
+                <li><a onclick="scrollToSection('brands')">Brands</a></li>
+                <li><a onclick="scrollToSection('about')">About</a></li>
+                <li><a onclick="scrollToSection('contact')">Contact</a></li>
+                <li class="cart-icon" onclick="toggleCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content fade-in">
+            <h1>CHRONOS</h1>
+            <p>Where Time Becomes Luxury</p>
+            <button class="cta-button" onclick="scrollToSection('watches')">Explore Collection</button>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section id="brands">
+        <div class="section-header fade-in">
+            <h2>LEGENDARY BRANDS</h2>
+            <p>We curate only the most prestigious names in haute horlogerie</p>
+        </div>
+        <div class="brands-grid">
+            <div class="brand-card fade-in" onclick="showBrandDetails('Patek Philippe')">
+                <div class="brand-logo">PP</div>
+                <h3>PATEK PHILIPPE</h3>
+                <p>Since 1839, creating the world's finest timepieces with unparalleled craftsmanship.</p>
+                <p class="est-year">EST. 1839</p>
+            </div>
+            <div class="brand-card fade-in" onclick="showBrandDetails('Audemars Piguet')">
+                <div class="brand-logo">AP</div>
+                <h3>AUDEMARS PIGUET</h3>
+                <p>Swiss mastery of complex movements and iconic designs since 1875.</p>
+                <p class="est-year">EST. 1875</p>
+            </div>
+            <div class="brand-card fade-in" onclick="showBrandDetails('Rolex')">
+                <div class="brand-logo">R</div>
+                <h3>ROLEX</h3>
+                <p>The crown of watchmaking, symbolizing prestige and achievement worldwide.</p>
+                <p class="est-year">EST. 1905</p>
+            </div>
+            <div class="brand-card fade-in" onclick="showBrandDetails('Vacheron Constantin')">
+                <div class="brand-logo">VC</div>
+                <h3>VACHERON CONSTANTIN</h3>
+                <p>Over 265 years of continuous history, crafting exceptional timepieces.</p>
+                <p class="est-year">EST. 1755</p>
+            </div>
+            <div class="brand-card fade-in" onclick="showBrandDetails('Jaeger-LeCoultre')">
+                <div class="brand-logo">JLC</div>
+                <h3>JAEGER-LECOULTRE</h3>
+                <p>The "watchmakers' watchmaker" with over 1,200 calibers created.</p>
+                <p class="est-year">EST. 1833</p>
+            </div>
+            <div class="brand-card fade-in" onclick="showBrandDetails('Richard Mille')">
+                <div class="brand-logo">RM</div>
+                <h3>RICHARD MILLE</h3>
+                <p>Avant-garde innovation meets futuristic design in luxury timekeeping.</p>
+                <p class="est-year">EST. 1999</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Watches Section -->
+    <section id="watches">
+        <div class="section-header fade-in">
+            <h2>EXQUISITE TIMEPIECES</h2>
+            <p>Discover our curated collection of the world's finest luxury watches</p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-filter fade-in">
+            <button class="category-btn active" onclick="filterProducts('all')">All Watches</button>
+            <button class="category-btn" onclick="filterProducts('dress')">Dress Watches</button>
+            <button class="category-btn" onclick="filterProducts('sports')">Sports Watches</button>
+            <button class="category-btn" onclick="filterProducts('vintage')">Vintage</button>
+            <button class="category-btn" onclick="filterProducts('limited')">Limited Edition</button>
+            <button class="category-btn" onclick="filterProducts('womens')">Women's Collection</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-section">
+            <div class="products-grid" id="productsGrid">
+                <div class="product-card fade-in" data-category="dress">
+                    <div class="product-image">
+                        <div class="product-badge">NEW</div>
+                        <div class="watch-placeholder"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">PATEK PHILIPPE</div>
+                        <h3 class="product-name">Calatrava 5227R-001</h3>
+                        <div class="product-price">$37,500</div>
+                        <div class="product-features">
+                            • 18K Rose Gold<br>
+                            • Automatic Movement<br>
+                            • Ivory Dial
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Calatrava 5227R-001', 37500)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card fade-in" data-category="sports">
+                    <div class="product-image">
+                        <div class="product-badge">HOT</div>
+                        <div class="watch-placeholder"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">AUDEMARS PIGUET</div>
+                        <h3 class="product-name">Royal Oak 15500ST.OO.1220ST.01</h3>
+                        <div class="product-price">$52,000</div>
+                        <div class="product-features">
+                            • Stainless Steel<br>
+                            • Self-winding<br>
+                            • Blue Grande Tapisserie Dial
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Royal Oak 15500ST', 52000)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card fade-in" data-category="limited">
+                    <div class="product-image">
+                        <div class="product-badge">LIMITED</div>
+                        <div class="watch-placeholder"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">ROLEX</div>
+                        <h3 class="product-name">Daytona 116500LN</h3>
+                        <div class="product-price">$48,500</div>
+                        <div class="product-features">
+                            • Oystersteel<br>
+                            • Chronograph<br>
+                            • Black Cerachrom Bezel
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Daytona 116500LN', 48500)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card fade-in" data-category="womens">
+                    <div class="product-image">
+                        <div class="watch-placeholder"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">CARTIER</div>
+                        <h3 class="product-name">Ballon Bleu 33mm WE902074</h3>
+                        <div class="product-price">$18,700</div>
+                        <div class="product-features">
+                            • 18K Pink Gold<br>
+                            • Automatic Movement<br>
+                            • Diamond-set Bezel
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart('Ballon Bleu 33mm', 18700)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header fade-in">
+            <h2>THE CHRONOS LEGACY</h2>
+            <p>Crafting extraordinary experiences in luxury timekeeping since 1985</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text fade-in">
+                <h3>Our Story</h3>
+                <p>Established in 1985, CHRONOS has been at the pinnacle of luxury watch retail for nearly four decades. Our founders envisioned a sanctuary where connoisseurs could discover the world's most exceptional timepieces in an environment worthy of their craftsmanship.</p>
+                <p>Today, we are honored to serve discerning clients across the globe, offering not just watches, but heirlooms that transcend generations. Each timepiece in our collection is meticulously authenticated and selected by our team of master horologists.</p>
+                
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🔍</div>
+                        <h4>Expert Curation</h4>
+                        <p>Every watch verified by certified specialists</p>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">🛡️</div>
+                        <h4>Lifetime Warranty</h4>
+                        <p>Comprehensive protection for your investment</p>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">✈️</div>
+                        <h4>Global Concierge</h4>
+                        <p>Worldwide delivery and personalized service</p>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon">💎</div>
+                        <h4>Exclusive Access</h4>
+                        <p>First access to limited editions and rare pieces</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image fade-in">
+                CRAFTSMANSHIP SINCE 1985
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header fade-in">
+            <h2>EXPERIENCE PERSONAL SERVICE</h2>
+            <p>Our horological experts are ready to assist you in finding your perfect timepiece</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-form fade-in">
+                <h3>SEND US A MESSAGE</h3>
+                <form onsubmit="handleContactForm(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about the timepiece you're seeking or any questions you may have..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">SEND MESSAGE</button>
+                </form>
+            </div>
+            <div class="contact-info fade-in">
+                <h3>GET IN TOUCH</h3>
+                <div class="contact-item">
+                    <h4>📍 FLAGSHIP BOUTIQUE</h4>
+                    <p>123 Madison Avenue<br>New York, NY 10016<br>United States</p>
+                </div>
+                <div class="contact-item">
+                    <h4>📞 PRIVATE CONCIERGE</h4>
+                    <p class="highlight">+1 (212) 555-CHRONOS</p>
+                    <p>Monday - Saturday: 10AM - 8PM<br>Sunday: 12PM - 6PM</p>
+                </div>
+                <div class="contact-item">
+                    <h4>✉️ EXPERT INQUIRIES</h4>
+                    <p class="highlight">experts@chronos-luxury.com</p>
+                    <p>We respond within 24 hours</p>
+                </div>
+                <div class="contact-item">
+                    <h4>🌐 GLOBAL REACH</h4>
+                    <p>Authorized dealer shipping to 50+ countries</p>
+                </div>
+                
+                <div class="map-placeholder">
+                    BOUTIQUE LOCATION MAP
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="fade-in">
+            <h3>JOIN THE EXCLUSIVE</h3>
+            <p>Be the first to know about our limited editions and private collections</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">SUBSCRIBE</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>CHRONOS</h4>
+                <p>Purveyors of the world's finest timepieces since 1985</p>
+                <p>Where luxury meets precision</p>
+            </div>
+            <div class="footer-section">
+                <h4>QUICK LINKS</h4>
+                <ul>
+                    <li><a onclick="scrollToSection('about')">About Us</a></li>
+                    <li><a onclick="scrollToSection('brands')">Our Brands</a></li>
+                    <li><a onclick="scrollToSection('contact')">Contact</a></li>
+                    <li><a onclick="openStoreLocator()">Store Locator</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>CUSTOMER CARE</h4>
+                <ul>
+                    <li><a onclick="showShippingInfo()">Shipping Info</a></li>
+                    <li><a onclick="showReturnsPolicy()">Returns</a></li>
+                    <li><a onclick="showWarrantyInfo()">Warranty</a></li>
+                    <li><a onclick="showAuthentication()">Authentication</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>CONNECT</h4>
+                <ul>
+                    <li><a onclick="openSocial('instagram')">Instagram</a></li>
+                    <li><a onclick="openSocial('facebook')">Facebook</a></li>
+                    <li><a onclick="openSocial('twitter')">Twitter</a></li>
+                    <li><a onclick="openSocial('youtube')">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CHRONOS. All rights reserved. | <a onclick="showPrivacyPolicy()">Privacy Policy</a> | <a onclick="showTermsOfService()">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Store Locator Modal -->
+    <div class="store-modal" id="storeModal">
+        <div class="store-content">
+            <div class="store-header">
+                <h2>CHRONOS BOUTIQUES</h2>
+                <button class="close-store" onclick="closeStoreLocator()">&times;</button>
+            </div>
+            <div class="store-grid">
+                <div class="store-item">
+                    <h4>NEW YORK FLAGSHIP</h4>
+                    <p>123 Madison Avenue<br>New York, NY 10016</p>
+                    <p>+1 (212) 555-0123</p>
+                    <p class="store-hours">Mon-Sat: 10AM-8PM<br>Sun: 12PM-6PM</p>
+                </div>
+                <div class="store-item">
+                    <h4>BEVERLY HILLS</h4>
+                    <p>456 Rodeo Drive<br>Beverly Hills, CA 90210</p>
+                    <p>+1 (310) 555-0456</p>
+                    <p class="store-hours">Mon-Sat: 10AM-8PM<br>Sun: 12PM-6PM</p>
+                </div>
+                <div class="store-item">
+                    <h4>MIAMI DESIGN DISTRICT</h4>
+                    <p>789 NE 39th Street<br>Miami, FL 33137</p>
+                    <p>+1 (305) 555-0789</p>
+                    <p class="store-hours">Mon-Sat: 10AM-8PM<br>Sun: 12PM-6PM</p>
+                </div>
+                <div class="store-item">
+                    <h4>LAS VEGAS</h4>
+                    <p>321 Wynn Palace<br>Las Vegas, NV 89109</p>
+                    <p>+1 (702) 555-0321</p>
+                    <p class="store-hours">Daily: 10AM-10PM</p>
+                </div>
+                <div class="store-item">
+                    <h4>ASPEN</h4>
+                    <p>654 E Hyman Avenue<br>Aspen, CO 81611</p>
+                    <p>+1 (970) 555-0654</p>
+                    <p class="store-hours">Seasonal Hours<br>Mon-Sun: 10AM-7PM</p>
+                </div>
+                <div class="store-item">
+                    <h4>GENÈVE (COMING SOON)</h4>
+                    <p>Rue du Rhône<br>Genève, Switzerland</p>
+                    <p>Opening Spring 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>SHOPPING CART</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <p>Your cart is empty</p>
+                <p style="font-size: 2rem; margin: 1rem 0;">🛒</p>
+                <p>Add some luxury to your life</p>
+            </div>
+        </div>
+        <div class="cart-total" id="cartTotal" style="display: none;">
+            <h3>Total: <span id="totalAmount">$0</span></h3>
+            <button class="checkout-btn" onclick="checkout()">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
